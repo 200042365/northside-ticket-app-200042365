@@ -8,10 +8,11 @@ import { useSetState } from "@mantine/hooks";
 /*  import LINKS HERE -- */
 
 
-export default function TicketListPage()0 {
+export default function TicketListPage() {
     const [ticketets, setTickets] = useState([]);       // HOLD the Ticket once Loaded
     const [loading, setLoading] = useSetState(true);    // SHOWS loading message
 
+    
     useEffect(()    =>{
         async function fetchTickets() {
             const { data, error } = await supabase
