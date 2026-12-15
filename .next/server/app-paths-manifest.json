@@ -1,0 +1,9 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/page": "app/page.js",
+  "/tickets/[id]/edit/page": "app/tickets/[id]/edit/page.js",
+  "/tickets/[id]/page": "app/tickets/[id]/page.js",
+  "/tickets/new/page": "app/tickets/new/page.js"
+}

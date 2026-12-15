@@ -1,41 +1,112 @@
-# northside-ticket-app-200042365
-Assessment2
+# Northside Ticket App
 
+A Next.js ticket management application backed by Supabase. It allows support staff to view, create, update, and delete support tickets.
 
+## Features
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+- View all tickets ordered by newest first
+- View ticket details
+- Create a new ticket
+- Edit an existing ticket
+- Delete a ticket using a confirmation dialog
+- Select a requester from the staff table
+- Assign ticket status and priority
 
-## Getting Started
+## Technology
 
-First, run the development server:
+- Next.js 16 App Router
+- React 19
+- Supabase
+- Mantine Core, Form, Modals, and Notifications
+- TypeScript configuration with JavaScript application files
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Prerequisites
+
+- Node.js 20 or newer
+- npm
+- A Supabase project
+
+## Supabase Setup
+
+Create `tickets` and `staff` tables in Supabase.
+
+The application expects the following data:
+
+### `staff`
+
+- `staff_id`
+- `full_name`
+
+### `tickets`
+
+- `ticket_id`
+- `title`
+- `description`
+- `priority`
+- `status`
+- `requester_id`
+- `created_at`
+- `updated_at`
+
+Configure a foreign key from `tickets.requester_id` to `staff.staff_id`.
+
+The application also expects a Supabase relationship that allows the ticket query to join staff names:
+
+```text
+tickets.staff(full_name)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Row Level Security must allow the operations used by the app:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Selecting staff and tickets
+- Inserting tickets
+- Updating tickets
+- Deleting tickets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+Create a `.env.local` file in the project root:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Do not commit real Supabase credentials or service-role keys to the repository.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Installation
 
-## Deploy on Vercel
+Install dependencies:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```powershell
+npm install
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Start the development server:
+
+```powershell
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Available Scripts
+
+```powershell
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
+
+- `npm run dev` starts the Next.js development server
+- `npm run build` creates a production build
+- `npm run start` starts the production server
+- `npm run lint` runs ESLint
+
+## Application Routes
+
+- `/` - Ticket list
+- `/tickets/new` - Create a ticket
+- `/tickets/[id]` - View a ticket
+- `/tickets/[id]/edit` - Edit a ticket

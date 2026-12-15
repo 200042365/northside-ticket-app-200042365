@@ -66,7 +66,7 @@ export default function NewTicketPage() {
 }
 
 return (
-    <Container size="sm" py="x1">
+    <Container size="sm" py="xl">
         <Title order={2} mb="md">NEW Ticket</Title>
 
         <form onSubmit={handleSubmit}>

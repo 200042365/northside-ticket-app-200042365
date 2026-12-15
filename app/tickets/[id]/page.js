@@ -40,7 +40,7 @@ export default function TicketDetailPage({ params }) {
 
 
     return (
-        <Container size="sm" py="x1">
+        <Container size="sm" py="xl">
             <Button variant="subtle" onClick={() => router.push('/')} mb="md">
                 ← BACK to List
             </Button>
@@ -75,7 +75,7 @@ export default function TicketDetailPage({ params }) {
                                     This CAN NOT be undone. Are you sure you want to delete "{ticket.title}"?
                                 </Text>
                             ),
-                            label: { confirm: 'DELETE', cancel: 'CANCEL' },
+                            labels: { confirm: 'DELETE', cancel: 'CANCEL' },
                             confirmProps: { color: 'red'},
                             onConfirm: async () => {
                                 const { error } = await supabase

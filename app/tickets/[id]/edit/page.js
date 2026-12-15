@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { TextInput, Textarea, Select, Button, Title, Container, Stack, } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
@@ -67,7 +67,7 @@ export default function EditTicketPage({ params }) {
     if (!form) return <p> Ticket NOT Found :( </p>;
 
     return (
-        <Container size="sm" py="x1">
+        <Container size="sm" py="xl">
             <Title order={2} mb="md"> Edit Ticket </Title>
 
             <form onSubmit={handleSubmit}>
@@ -96,6 +96,13 @@ export default function EditTicketPage({ params }) {
                         value={form.requester_id}
                         onChange={(value) => setForm({ ...form, requester_id: value })}
                     />
+
+                    <Select
+                        label="Priority"
+                        data={['Low', 'Medium', 'High']}
+                        value={form.priority}
+                        onChange={(value) => setForm({ ...form, priority: value})}
+                    />    
 
                     <Select
                         label="Status"

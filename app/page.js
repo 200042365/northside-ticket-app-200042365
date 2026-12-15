@@ -38,10 +38,10 @@ export default function TicketListPage() {
     if (loading) return <p> Loading Tickets ....</p>;
 
     return (
-        <Container size="lg" py="x1">
+        <Container size="lg" py="xl">
             <Title order={2} mb="md">Support Tickets</Title>
 
-        <Button component={Link} href="/ticket/new" mb="md"> 
+        <Button component={Link} href="/tickets/new" mb="md"> 
         + NEW ticket 
         </Button>
 
