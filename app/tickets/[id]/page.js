@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { Container, Title, Text, Badge, Button, Group, Stack, Paper, } from "@mantine/core";
@@ -9,7 +9,7 @@ import { modals } from "@mantine/modals";
 
 export default function TicketDetailPage({ params }) {
     const router = useRouter();
-    const { id } = params;
+    const { id } = use(params);
 
     const [ticket, setTicket] = useState(null);
     const [loading, setLoading] = useState(true);

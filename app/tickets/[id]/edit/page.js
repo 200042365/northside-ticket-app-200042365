@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/router';
 import { supabase } from '@/lib/supabase';
 import { TextInput, Textarea, Select, Button, Title, Container, Stack, } from '@mantine/core';
@@ -8,7 +8,7 @@ import { notifications } from '@mantine/notifications';
 
 export default function EditTicketPage({ params }) {
     const router = useRouter();
-    const { id } = params;
+    const { id } = use(params);
     
     const [staffList, setStaffList] = useState([]);
     const [form, setForm] = useState(null);
