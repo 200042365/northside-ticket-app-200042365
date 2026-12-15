@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { Container, Title, Text, Badge, Button, Group, Stack, Paper, } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { modals } from "@mantine/modals";
 
 export default function TicketDetailPage({ params }) {
     const router = useRouter();
     const { id } = params;
+
     const [ticket, setTicket] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -23,7 +25,7 @@ export default function TicketDetailPage({ params }) {
 
             if (error) {
                 console.error('Error fetching ticket: ', error);
-                notifications.show({ title: 'ERROR', message: 'Ticket not found', color: 'red'});
+                notifications.show({ title: 'ERROR', message: 'Ticket NOT found', color: 'red'});
             } else {
                 setTicket(data);
             }
@@ -33,8 +35,8 @@ export default function TicketDetailPage({ params }) {
         fetchTicket();
     }, [id]);
 
-    if (loading) return <p>Loading Ticket. . .</p>;
-    if (!ticket) return <p> Ticket NOT found!</p>;
+    if (loading) return <p> Loading Ticket. . .</p>;
+    if (!ticket) return <p> Ticket NOT found! </p>;
 
 
     return (
@@ -62,8 +64,37 @@ export default function TicketDetailPage({ params }) {
 
                     <Group mt="md">
                         <Button onClick={() => router.push(`/tickets/${ticket.ticket_id}/edit`)}> EDIT </Button>
-                        <Button color="red" variant="outline"> DELETE </Button>
-                        {}
+                        
+                        <Button 
+                        color="red" 
+                        variant="outline"
+                        onClick={() => modals.openConfirmModal({
+                            title: 'DELETE This Ticket?',
+                            children: (
+                                <Text size="sm">
+                                    This CAN NOT be undone. Are you sure you want to delete "{ticket.title}"?
+                                </Text>
+                            ),
+                            label: { confirm: 'DELETE', cancel: 'CANCEL' },
+                            confirmProps: { color: 'red'},
+                            onConfirm: async () => {
+                                const { error } = await supabase
+                                    .from('tickets')
+                                    .delete()
+                                    .eq('ticket_id', ticket.ticket_id);
+
+                                if (error) {
+                                    notifications.show({ title: 'ERROR', message: error.message, color: 'red'});
+                                } else {
+                                    notifications.show({ title: 'Ticket DELETED', message: 'Removed Successfully!', color: 'green'});
+                                    router.push('/');
+                                }
+                            },
+                        })
+                    }
+                    >
+                        DELETE
+                    </Button>
                     </Group>
                 </Stack>
             </Paper>
