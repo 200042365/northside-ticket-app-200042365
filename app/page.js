@@ -2,13 +2,15 @@
 
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "../lib/supabase";
 import { Table, Badge, Button, Title, Container } from "@mantine/core";
 import Link from 'next/link';
-/*  import LINKS HERE -- */
+
 
 
 export default function TicketListPage() {
+    const router = useRouter();
     const [tickets, setTickets] = useState([]);       // HOLD the Ticket once Loaded
     const [loading, setLoading] = useState(true);    // SHOWS loading message
  
@@ -24,11 +26,12 @@ export default function TicketListPage() {
         if (error)  {
             console.error('Error Fetching TICKETS:  ', error);
         } else {
+            console.log('Tickets loaded:', data);   // console debug\check
             setTickets(data);
         } 
         setLoading(false);
     } 
-        
+
     fetchTickets();
     }, []);     // empty [] means "run once when the page loads"
 
@@ -38,7 +41,7 @@ export default function TicketListPage() {
         <Container size="lg" py="x1">
             <Title order={2} mb="md">Support Tickets</Title>
 
-        <Button Component={Link} href="/ticket/new" mb="md"> 
+        <Button component={Link} href="/ticket/new" mb="md"> 
         + NEW ticket 
         </Button>
 
@@ -55,8 +58,7 @@ export default function TicketListPage() {
                 {tickets.map((ticket) => (
                     <Table.Tr
                         key={ticket.ticket_id}
-                        component={Link}
-                        href={`/tickets/${ticket.ticket_id}`}
+                        onClick={() => router.push(`/tickets/${ticket.ticket_id}`)}
                         style={{ cursor: "pointer"}}
                 >
                 <Table.Td>{ticket.title}</Table.Td>
