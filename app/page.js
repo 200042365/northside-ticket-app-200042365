@@ -1,23 +1,23 @@
-;'Use Client';
+'use client';
 
 
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { Table, Badge, Button, Title, Container } from "@mantine/core";
-import { useSetState } from "@mantine/hooks";
+import Link from 'next/link';
 /*  import LINKS HERE -- */
 
 
 export default function TicketListPage() {
-    const [ticketets, setTickets] = useState([]);       // HOLD the Ticket once Loaded
-    const [loading, setLoading] = useSetState(true);    // SHOWS loading message
-
+    const [tickets, setTickets] = useState([]);       // HOLD the Ticket once Loaded
+    const [loading, setLoading] = useState(true);    // SHOWS loading message
+ 
     
-    useEffect(()    =>{
+    useEffect(() => {
         async function fetchTickets() {
             const { data, error } = await supabase
             .from('tickets')
-            .select('*, staff(full_name)')
+            .select('*, staff(full_name)')  // JOIN: Pull the requesters' name as well
             .order('created_at', { ascending: false});
 
 
@@ -30,7 +30,7 @@ export default function TicketListPage() {
     } 
         
     fetchTickets();
-    }, []);
+    }, []);     // empty [] means "run once when the page loads"
 
     if (loading) return <p> Loading Tickets ....</p>;
 
@@ -38,23 +38,21 @@ export default function TicketListPage() {
         <Container size="lg" py="x1">
             <Title order={2} mb="md">Support Tickets</Title>
 
-
-
-        <Button Component={LINK} href="/ticket/new" mb="md"> 
+        <Button Component={Link} href="/ticket/new" mb="md"> 
         + NEW ticket 
         </Button>
 
         <Table striped highlightOnHover>
             <Table.Thead>
-                <table.tr>
-                    <table.th> TITLE: </table.th>
-                    <table.th> Requester: </table.th>
-                    <table.th> Priority: </table.th>
-                    <table.th> Status: </table.th>
-                </table.tr>
+                <Table.Tr>
+                    <Table.Th> TITLE: </Table.Th>
+                    <Table.Th> Requester: </Table.Th>
+                    <Table.Th> Priority: </Table.Th>
+                    <Table.Th> Status: </Table.Th>
+                </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-                {ticketets.map((ticket) => (
+                {tickets.map((ticket) => (
                     <Table.Tr
                         key={ticket.ticket_id}
                         component={Link}
@@ -69,10 +67,10 @@ export default function TicketListPage() {
                         {ticket.status}
                         </Badge>
                 </Table.Td>
-                    </Table.Tr>
-                ))}
-            </Table.Tbody>
-        </Table>
+            </Table.Tr>
+        ))}
+    </Table.Tbody>
+    </Table>
     </Container>
 );
 }
